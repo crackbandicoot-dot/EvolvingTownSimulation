@@ -1,26 +1,19 @@
 import random
 from typing import List
-from src.person import Person
-from src.constants import Sex
+from src.person import Person,Sex
 from src.logic.social_probs import get_partner_desire_probability, get_couple_establishment_probability
 from src.logic.mortality_probs import get_solitude_period_months
+from src.constants import ANNUAL_BREAKUP_PROBABILITY, MONTHS_IN_YEAR
+from src.utils.math_utils import annual_prob_to_monthly
 
 class RelationshipManager:
     """
     Manages the formation and dissolution of couples.
     """
-    def __init__(self) -> None:
-        # No initialization required for this manager
-        pass
-
-    def _annual_prob_to_monthly(self, prob_annual: float) -> float:
-        """Converts an annual probability to an equivalent monthly probability."""
-        return 1.0 - (1.0 - prob_annual) ** (1.0 / 12.0) if prob_annual < 1.0 else 1.0
-
     def process_breakups(self, alive_population: List[Person], current_month: int) -> None:
         """Determines if existing couples break up based on probability."""
         couples_checked = set()
-        breakup_prob_monthly = self._annual_prob_to_monthly(0.2)
+        breakup_prob_monthly = annual_prob_to_monthly(ANNUAL_BREAKUP_PROBABILITY)
 
         for person in alive_population:
             if person.partner and person not in couples_checked:

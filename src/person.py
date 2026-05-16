@@ -1,7 +1,14 @@
 import random
 from typing import Optional
-from src.constants import Sex
 from src.logic.fertility_probs import get_desired_children
+from enum import Enum
+
+class Sex(Enum):
+    """
+    Enum representing the sex of an inhabitant.
+    """
+    MALE = "Man"
+    FEMALE = "Woman"
 
 class Person:
     """

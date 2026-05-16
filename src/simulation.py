@@ -1,7 +1,6 @@
 import random
 from typing import List
-from src.person import Person
-from src.constants import Sex
+from src.person import Person,Sex
 from src.managers.aging import AgingManager
 from src.managers.relationships import RelationshipManager
 from src.managers.reproduction import ReproductionManager

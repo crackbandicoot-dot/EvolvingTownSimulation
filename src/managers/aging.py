@@ -1,20 +1,14 @@
 import random
-from typing import List, Tuple
+from typing import List
 from src.person import Person
 from src.logic.mortality_probs import get_death_probability, get_solitude_period_months
+from src.constants import MAX_AGE_YEARS
+from src.utils.math_utils import annual_prob_to_monthly
 
 class AgingManager:
     """
     Manages the aging and mortality of the population.
     """
-    def __init__(self) -> None:
-        # No initialization required for this manager
-        pass
-
-    def _annual_prob_to_monthly(self, prob_annual: float) -> float:
-        """Converts an annual probability to an equivalent monthly probability."""
-        return 1.0 - (1.0 - prob_annual) ** (1.0 / 12.0) if prob_annual < 1.0 else 1.0
-
     def process_aging_and_death(self, alive_population: List[Person], current_month: int) -> int:
         """
         Increments age for every person and determines if they die.
@@ -24,9 +18,9 @@ class AgingManager:
         for person in alive_population:
             person.age_months += 1
             death_prob_annual = get_death_probability(person.age_years, person.sex)
-            death_prob_monthly = self._annual_prob_to_monthly(death_prob_annual)
+            death_prob_monthly = annual_prob_to_monthly(death_prob_annual)
             
-            if random.random() < death_prob_monthly or person.age_years >= 125:
+            if random.random() < death_prob_monthly or person.age_years >= MAX_AGE_YEARS:
                 person.is_alive = False
                 deaths += 1
                 self._handle_widowing(person, current_month)

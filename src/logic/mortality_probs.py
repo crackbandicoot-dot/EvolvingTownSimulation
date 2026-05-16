@@ -1,5 +1,5 @@
 import random
-from src.constants import Sex
+from src.person import Sex
 
 def get_death_probability(age_years: float, sex: Sex) -> float:
     """
