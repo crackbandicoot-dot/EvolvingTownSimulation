@@ -1,6 +1,0 @@
-projectKey=SimulationProject
-serverUrl=http://localhost:9000
-serverVersion=26.4.0.121862
-dashboardUrl=http://localhost:9000/dashboard?id=SimulationProject
-ceTaskId=80f7f300-c3d0-48e0-978a-fb248be42466
-ceTaskUrl=http://localhost:9000/api/ce/task?id=80f7f300-c3d0-48e0-978a-fb248be42466

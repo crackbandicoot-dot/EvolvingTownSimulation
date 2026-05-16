@@ -178,4 +178,5 @@ pyrightconfig.json
 #agents
 .gemini/
 .github/
+.sonar/
 continue_random_hook.py
